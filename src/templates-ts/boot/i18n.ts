@@ -1,17 +1,23 @@
-import Vue from 'vue'
-import VueI18n from 'vue-i18n'
-import messages from 'src/i18n'
+import { defineBoot } from "#q-app";
+import { createI18n } from "vue-i18n";
+import messages from "src/i18n";
 
-Vue.use(VueI18n)
+export type MessageLanguages = keyof typeof messages;
+export type MessageSchema = (typeof messages)["en-US"];
 
-const i18n = new VueI18n({
-    locale: 'en-us',
-    fallbackLocale: 'en-us',
-    messages
-})
-
-export default function ({ app }: { app: any }): void {
-    app.i18n = i18n
+declare module "vue-i18n" {
+  export interface DefineLocaleMessage extends MessageSchema {}
 }
 
-export { i18n }
+const i18n = createI18n<{ message: MessageSchema }, MessageLanguages, false>({
+  locale: "en-US",
+  fallbackLocale: "en-US",
+  legacy: false,
+  messages,
+});
+
+export default defineBoot(({ app }) => {
+  app.use(i18n);
+});
+
+export { i18n };

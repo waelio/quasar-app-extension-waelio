@@ -1,44 +1,32 @@
 export default {
-  init:false,
+  init: false,
   app: {
-    businessName: "MyTest App",
-    businessDomain: "www.testapp.com",
-    businessAddress: "Test 123, Test TS 12345",
-    businessEmail: "test@test.com",
-    businessImage:  "https://pbs.twimg.com/media/B6dQuW5IIAIgHCO?format=jpg&name=medium",
-    businessDescription: "Nostrud reprehenderit voluptate sit irure laboris sunt irure fugiat sit tempor."
+    businessName: "<%= businessName %>",
+    businessDomain: "<%= businessDomain %>",
+    businessUrl: "<%= businessUrl %>",
+    businessAddress: "123 Main Street, Suite 100",
+    businessEmail: "hello@<%= businessDomain %>",
+    businessImage: "https://cdn.quasar.dev/img/parallax1.jpg",
+    businessDescription:
+      "Modern Quasar + Vue 3 application powered by the @waelio ecosystem.",
   },
-  settings:{
-    locale: "en-us",
-    darkMode: true,
+  settings: {
+    locale: "en-US",
+    darkMode: "auto",
+  },
+  api: {
+    baseURL: "",
+  },
+  sync: {
+    baseUrl: "",
+  },
+  sockets: {
+    url: "",
   },
   theming: {
-    $primary: "#9c27b0",
-    $primaryLightColor: "#d05ce3",
-    $primaryTextColor: "#ffffff",
-    $secondary: "#7c4dff",
-    $secondaryLightColor: "#b47cff",
-    $secondaryDarkColor: "#3f1dcb",
-    $secondaryTextColor: "#ffffff",
-    $accent: "#9C27B0",
-    $dark: "#6a0080",
+    primary: "#6c3ce9",
+    secondary: "#26a69a",
+    accent: "#9c27b0",
+    dark: "#1d1d1d",
   },
-  Credentials: {
-    google: {
-      clientId: "",
-      clientPassword: ""
-    },
-    facebook: {
-      clientId: "",
-      clientPassword: ""
-    },
-    apple: {
-      clientId: "",
-      clientPassword: ""
-    },
-    amazon: {
-      clientId: "",
-      clientPassword: ""
-    }
-  }
 };

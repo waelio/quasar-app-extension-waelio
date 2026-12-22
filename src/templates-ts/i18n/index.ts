@@ -1,13 +1,16 @@
-const enUs = require('./messages/enUs.js').default
-const he = require('./messages/he.js').default
-const ar = require('./messages/ar.js').default
-const ru = require('./messages/ru.js').default
+import enUS from "./messages/enUs";
+import ar from "./messages/ar";
+import he from "./messages/he";
+import ru from "./messages/ru";
 
-const messages: Record<string, any> = {
-    'en-us': enUs,
-    he,
-    ar,
-    ru
-}
+const messages = {
+  "en-US": enUS,
+  ar,
+  he,
+  ru,
+} as const;
 
-export default messages
+export type MessageLanguages = keyof typeof messages;
+export type MessageSchema = (typeof messages)["en-US"];
+
+export default messages;

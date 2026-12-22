@@ -94,13 +94,13 @@ export default {
     }
   },
   privacy: {
-    p1: "At {name}, accessible from defaultUrl, one of our main priorities is the privacy of our visitors. This Privacy Policy document contains types of information that is collected and recorded by {name} and how we use it.",
+    p1: "At {name}, accessible from {url}, one of our main priorities is the privacy of our visitors. This Privacy Policy document contains types of information that is collected and recorded by {name} and how we use it.",
     p2: "If you have additional questions or require more information about our Privacy Policy, do not hesitate to contact us.",
     here: "Here",
     p3:
       "This Privacy Policy applies only to our online activities and is valid for visitors to our website with regards to the information that they shared and/or collect in {name}. This policy is not applicable to any information collected offline or via channels other than this website.",
     consent: "Consent",
-    p4: "By using our website, you hereby consent to our Privacy Policy and agree to its terms. For our Terms and Conditions, please visit the {<router-link to='/terms'>Terms & Conditions</router-link>}.",
+    p4: "By using our website, you hereby consent to our Privacy Policy and agree to its terms. For our Terms and Conditions, please visit our Terms & Conditions page.",
     collect: "Information we collect",
     p5: "The personal information that you are asked to provide, and the reasons why you are asked to provide it, will be made clear to you at the point we ask you to provide your personal information.",
     p6:

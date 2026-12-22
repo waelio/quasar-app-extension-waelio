@@ -1,19 +1,39 @@
-import WaelioMixin from "src/mixins/WaelioMixin";
+import { defineBoot } from "#q-app";
+import {
+  Dark,
+  Dialog,
+  Loading,
+  LoadingBar,
+  Notify,
+  QSpinnerGears,
+} from "quasar";
+import { uStore } from "@waelio/utils";
+import { configureNote, note } from "@waelio/utils/note";
 import { waelioConfig } from "src/utils/waelioConfig";
-import * as storage from "store2";
 
-export default ({ app, store, Vue }) => {
-  app.storage = storage;
-  app.config = waelioConfig;
+const storage = uStore.local;
 
-  store.$config = waelioConfig;
+configureNote({
+  Notify,
+  Dialog,
+  Dark,
+  LoadingBar,
+  Loading,
+  QSpinnerGears,
+});
 
-  Vue.prototype.$config = waelioConfig;
-  Vue.prototype.$storage = storage;
+export default defineBoot(({ app }) => {
+  app.config.globalProperties.$config = waelioConfig;
+  app.config.globalProperties.$storage = storage;
+  app.config.globalProperties.$uStore = uStore;
+  app.config.globalProperties.$note = note;
 
-  Vue.mixin(WaelioMixin);
-};
+  app.provide("config", waelioConfig);
+  app.provide("storage", storage);
+  app.provide("uStore", uStore);
+  app.provide("note", note);
+});
 
 const config = waelioConfig;
 
-export { config, storage };
+export { config, note, storage, uStore };

@@ -1,38 +1,62 @@
 {
   "name": "quasar-app-extension-waelio",
-  "version": "0.1.12",
-  "description": "Quasar App Extension that scaffolds the Waelio starter in JavaScript or TypeScript-ready mode.",
-  "author": "Wael wahbeh <waelio@users.noreply.github.com>",
+  "version": "1.0.0",
+  "description": "Modern Quasar v2 (@quasar/app-vite v3) App Extension that scaffolds a Composition API starter with i18n + RTL, dark mode, SEO meta, and modular @waelio ecosystem integrations (@waelio/utils, @waelio/realdb, @waelio/sockets, @waelio/sync).",
+  "author": "Wael Wahbeh <waelio@users.noreply.github.com>",
   "license": "MIT",
   "private": false,
+  "type": "module",
   "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./package.json": "./package.json",
+    "./src/*": "./src/*"
+  },
   "files": [
     "src",
     "README.md",
+    "CHANGELOG.md",
     "LICENSE"
   ],
   "scripts": {
+    "test": "node --test test/*.test.js",
     "start": "quasar ext invoke waelio",
     "pack:check": "npm pack --dry-run"
+  },
+  "dependencies": {
+    "@clack/prompts": "^1.0.0"
   },
   "repository": {
     "type": "git",
     "url": "https://github.com/waelio/quasar-app-extension-waelio"
   },
   "bugs": "https://github.com/waelio/quasar-app-extension-waelio/issues",
-  "homepage": "https://waelio.github.io/quasar-app-extension-waelio/",
+  "homepage": "https://waelio.com/packages/quasar-app-extension-waelio",
   "engines": {
-    "node": ">= 10.18.1",
-    "npm": ">= 6.13.4",
-    "yarn": ">= 1.21.1"
+    "node": ">= 20.0.0",
+    "npm": ">= 10.0.0"
   },
   "keywords": [
     "quasar",
+    "quasar-v2",
+    "quasar-extension",
+    "quasar-app-vite",
     "vue",
-    "javascript",
+    "vue3",
+    "composition-api",
     "typescript",
+    "javascript",
     "scaffold",
     "starter",
-    "waelio"
+    "i18n",
+    "rtl",
+    "offline-first",
+    "local-first",
+    "waelio",
+    "@waelio",
+    "realdb",
+    "sockets",
+    "sync",
+    "ustore"
   ]
 }
