@@ -21,7 +21,7 @@
 </template>
 
 <script setup<%= isTypeScript ? ' lang="ts"' : '' %>>
-import { usePageMeta } from "src/composables/usePageMeta";
+import { usePageMeta } from "@/composables/usePageMeta";
 
 usePageMeta({ title: "404" });
 </script>

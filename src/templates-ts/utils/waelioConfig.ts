@@ -1,8 +1,8 @@
 import { uStore } from "@waelio/utils";
-import clientConfig from "app/config/client";
-import devConfig from "app/config/dev";
-import prodConfig from "app/config/prod";
-import serverConfig from "app/config/server";
+import clientConfig from "../../config/client";
+import devConfig from "../../config/dev";
+import prodConfig from "../../config/prod";
+import serverConfig from "../../config/server";
 
 type ConfigRecord = Record<string, unknown>;
 

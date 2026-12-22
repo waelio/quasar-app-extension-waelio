@@ -5,10 +5,10 @@
 
 <script setup<%= isTypeScript ? ' lang="ts"' : '' %>>
 import { onMounted } from "vue";
-import DeBugger from "components/DeBugger.vue";
-import { useLocale } from "src/composables/useLocale";
-import { useThemeMode } from "src/composables/useThemeMode";
-import { usePageMeta } from "src/composables/usePageMeta";
+import DeBugger from "@/components/DeBugger.vue";
+import { useLocale } from "@/composables/useLocale";
+import { useThemeMode } from "@/composables/useThemeMode";
+import { usePageMeta } from "@/composables/usePageMeta";
 
 const { initLocale } = useLocale();
 const { initThemeMode } = useThemeMode();
@@ -21,7 +21,7 @@ onMounted(() => {
 });
 </script>
 
-<style lang="scss">
+<style>
 body.ar,
 body.he {
   direction: rtl;

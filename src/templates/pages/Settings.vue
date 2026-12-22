@@ -63,11 +63,11 @@
 import { computed } from "vue";
 import { useI18n } from "vue-i18n";
 import { useQuasar } from "quasar";
-import LangSelect from "components/LangSelect.vue";
-import { useLocale } from "src/composables/useLocale";
-import { useThemeMode } from "src/composables/useThemeMode";
-import { useWaelioConfig } from "src/composables/useWaelioConfig";
-import { usePageMeta } from "src/composables/usePageMeta";
+import LangSelect from "@/components/LangSelect.vue";
+import { useLocale } from "@/composables/useLocale";
+import { useThemeMode } from "@/composables/useThemeMode";
+import { useWaelioConfig } from "@/composables/useWaelioConfig";
+import { usePageMeta } from "@/composables/usePageMeta";
 
 const $q = useQuasar();
 const { t } = useI18n();

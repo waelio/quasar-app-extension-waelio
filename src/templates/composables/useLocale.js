@@ -2,7 +2,7 @@ import { computed, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import { useQuasar } from "quasar";
 import { uStore } from "@waelio/utils";
-import { waelioConfig } from "src/utils/waelioConfig";
+import { waelioConfig } from "@/utils/waelioConfig";
 
 export const SUPPORTED_LANGUAGES = [
   { isoName: "en-US", nativeName: "English (US)", flag: "🇺🇸", rtl: false },

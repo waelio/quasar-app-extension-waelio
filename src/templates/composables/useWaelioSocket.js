@@ -1,6 +1,6 @@
 import { onUnmounted, ref } from "vue";
 import { WaelioSocket } from "@waelio/sockets";
-import { waelioConfig } from "src/utils/waelioConfig";
+import { waelioConfig } from "@/utils/waelioConfig";
 
 export function useWaelioSocket(url, options = {}) {
   const targetUrl =

@@ -1,5 +1,5 @@
 import { onMounted, onUnmounted, ref } from "vue";
-import { db } from "src/boot/realdb";
+import { db } from "@/boot/realdb";
 
 export function useRealDBCollection(collectionName, queryOptions) {
   const collection = db.collection(collectionName);

@@ -27,8 +27,8 @@
 <script setup<%= isTypeScript ? ' lang="ts"' : '' %>>
 import { computed, ref } from "vue";
 import { useQuasar } from "quasar";
-import { useWaelioConfig } from "src/composables/useWaelioConfig";
-import { useLocale } from "src/composables/useLocale";
+import { useWaelioConfig } from "@/composables/useWaelioConfig";
+import { useLocale } from "@/composables/useLocale";
 
 const $q = useQuasar();
 const { config } = useWaelioConfig();

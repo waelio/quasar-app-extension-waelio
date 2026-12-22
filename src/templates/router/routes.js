@@ -1,49 +1,49 @@
 const routes = [
   {
     path: "/",
-    component: () => import("layouts/MainLayout.vue"),
+    component: () => import("@/layouts/MainLayout.vue"),
     children: [
-      { path: "", name: "home", component: () => import("pages/Index.vue") },
+      { path: "", name: "home", component: () => import("@/pages/Index.vue") },
       {
         path: "services",
         name: "services",
-        component: () => import("pages/Services.vue"),
+        component: () => import("@/pages/Services.vue"),
       },
       {
         path: "products",
         name: "products",
-        component: () => import("pages/Products.vue"),
+        component: () => import("@/pages/Products.vue"),
       },
       {
         path: "about",
         name: "about",
-        component: () => import("pages/AboutUs.vue"),
+        component: () => import("@/pages/AboutUs.vue"),
       },
       {
         path: "contact",
         name: "contact",
-        component: () => import("pages/ContactUs.vue"),
+        component: () => import("@/pages/ContactUs.vue"),
       },
       {
         path: "settings",
         name: "settings",
-        component: () => import("pages/Settings.vue"),
+        component: () => import("@/pages/Settings.vue"),
       },
       {
         path: "privacy",
         name: "privacy",
-        component: () => import("pages/Privacy.vue"),
+        component: () => import("@/pages/Privacy.vue"),
       },
       {
         path: "terms",
         name: "terms",
-        component: () => import("pages/Terms.vue"),
+        component: () => import("@/pages/Terms.vue"),
       },
     ],
   },
   {
     path: "/:catchAll(.*)*",
-    component: () => import("pages/Error404.vue"),
+    component: () => import("@/pages/Error404.vue"),
   },
 ];
 

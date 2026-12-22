@@ -89,8 +89,8 @@
 import { computed } from "vue";
 import { useI18n } from "vue-i18n";
 import { openURL } from "quasar";
-import { useWaelioConfig } from "src/composables/useWaelioConfig";
-import { usePageMeta } from "src/composables/usePageMeta";
+import { useWaelioConfig } from "@/composables/useWaelioConfig";
+import { usePageMeta } from "@/composables/usePageMeta";
 
 const { t } = useI18n();
 const { businessEmail, businessDomain, includedTranslations } =

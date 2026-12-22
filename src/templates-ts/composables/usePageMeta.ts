@@ -1,6 +1,6 @@
 import { type MaybeRefOrGetter, toValue } from "vue";
 import { useMeta } from "quasar";
-import { waelioConfig } from "src/utils/waelioConfig";
+import { waelioConfig } from "@/utils/waelioConfig";
 
 export interface PageMetaInput {
   title?: string;

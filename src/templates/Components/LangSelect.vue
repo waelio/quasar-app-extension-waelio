@@ -20,7 +20,7 @@
 
 <script setup<%= isTypeScript ? ' lang="ts"' : '' %>>
 import { computed, ref } from "vue";
-import { useLocale } from "src/composables/useLocale";
+import { useLocale } from "@/composables/useLocale";
 
 <% if (isTypeScript) { %>
 withDefaults(

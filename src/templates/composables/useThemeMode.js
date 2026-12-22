@@ -1,7 +1,7 @@
 import { computed, ref } from "vue";
 import { useQuasar } from "quasar";
 import { uStore } from "@waelio/utils";
-import { waelioConfig } from "src/utils/waelioConfig";
+import { waelioConfig } from "@/utils/waelioConfig";
 
 const STORAGE_KEY = waelioConfig.get("modeName", "darkMode");
 const currentMode = ref("auto");

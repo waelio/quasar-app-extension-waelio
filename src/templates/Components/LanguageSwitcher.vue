@@ -11,7 +11,7 @@
 
 <script setup<%= isTypeScript ? ' lang="ts"' : '' %>>
 import { ref } from "vue";
-import LangSelect from "components/LangSelect.vue";
+import LangSelect from "@/components/LangSelect.vue";
 
 const langSelectRef = ref<%= isTypeScript ? '<InstanceType<typeof LangSelect> | null>' : '' %>(null);
 

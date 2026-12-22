@@ -35,9 +35,9 @@
 
 <script setup<%= isTypeScript ? ' lang="ts"' : '' %>>
 import { computed } from "vue";
-import EssentialLink from "components/EssentialLink.vue";
-import LanguageSwitcher from "components/LanguageSwitcher.vue";
-import { useNavigation } from "src/composables/useNavigation";
+import EssentialLink from "@/components/EssentialLink.vue";
+import LanguageSwitcher from "@/components/LanguageSwitcher.vue";
+import { useNavigation } from "@/composables/useNavigation";
 
 <% if (isTypeScript) { %>
 const props = withDefaults(

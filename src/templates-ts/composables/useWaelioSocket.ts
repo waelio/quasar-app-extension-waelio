@@ -5,7 +5,7 @@ import {
   type WsHandler,
   type WsMessage,
 } from "@waelio/sockets";
-import { waelioConfig } from "src/utils/waelioConfig";
+import { waelioConfig } from "@/utils/waelioConfig";
 
 export function useWaelioSocket(
   url?: string,

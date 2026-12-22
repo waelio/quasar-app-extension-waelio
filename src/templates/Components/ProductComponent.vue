@@ -23,7 +23,7 @@
 
 <script setup<%= isTypeScript ? ' lang="ts"' : '' %>>
 <% if (isTypeScript) { %>
-import type { ProductItem } from "src/composables/useServices";
+import type { ProductItem } from "@/composables/useServices";
 
 defineProps<{
   product: ProductItem;

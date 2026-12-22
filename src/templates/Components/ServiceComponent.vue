@@ -14,7 +14,7 @@
 
 <script setup<%= isTypeScript ? ' lang="ts"' : '' %>>
 <% if (isTypeScript) { %>
-import type { ServiceItem } from "src/composables/useServices";
+import type { ServiceItem } from "@/composables/useServices";
 
 defineProps<{
   service: ServiceItem;

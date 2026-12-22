@@ -113,11 +113,11 @@ import { computed, ref } from "vue";
 import { useRouter } from "vue-router";
 import { useI18n } from "vue-i18n";
 import { useQuasar } from "quasar";
-import NavigationDrawer from "components/NavigationDrawer.vue";
-import LangSelect from "components/LangSelect.vue";
-import { useNavigation } from "src/composables/useNavigation";
-import { useThemeMode } from "src/composables/useThemeMode";
-import { useWaelioConfig } from "src/composables/useWaelioConfig";
+import NavigationDrawer from "@/components/NavigationDrawer.vue";
+import LangSelect from "@/components/LangSelect.vue";
+import { useNavigation } from "@/composables/useNavigation";
+import { useThemeMode } from "@/composables/useThemeMode";
+import { useWaelioConfig } from "@/composables/useWaelioConfig";
 
 const $q = useQuasar();
 const router = useRouter();

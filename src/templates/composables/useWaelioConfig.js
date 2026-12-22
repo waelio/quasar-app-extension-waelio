@@ -1,7 +1,7 @@
 import { computed } from "vue";
 import { uStore } from "@waelio/utils";
 import { note } from "@waelio/utils/note";
-import { waelioConfig } from "src/utils/waelioConfig";
+import { waelioConfig } from "@/utils/waelioConfig";
 
 export function useWaelioConfig() {
   const businessName = computed(() =>

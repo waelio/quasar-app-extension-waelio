@@ -134,10 +134,10 @@
 <script setup<%= isTypeScript ? ' lang="ts"' : '' %>>
 import { computed<% if (hasRealDB) { %>, ref<% } %> } from "vue";
 import { useI18n } from "vue-i18n";
-import { useWaelioConfig } from "src/composables/useWaelioConfig";
-import { usePageMeta } from "src/composables/usePageMeta";
+import { useWaelioConfig } from "@/composables/useWaelioConfig";
+import { usePageMeta } from "@/composables/usePageMeta";
 <% if (hasRealDB) { %>
-import { useRealDBCollection } from "src/composables/useRealDB";
+import { useRealDBCollection } from "@/composables/useRealDB";
 <% } %>
 
 const { t } = useI18n();

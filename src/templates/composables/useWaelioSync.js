@@ -1,5 +1,5 @@
 import { computed, ref } from "vue";
-import { createSyncClient, sync as defaultSyncClient } from "src/boot/sync";
+import { createSyncClient, sync as defaultSyncClient } from "@/boot/sync";
 
 export function useWaelioSync(baseUrl, token) {
   const client = baseUrl

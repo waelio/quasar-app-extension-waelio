@@ -1,7 +1,7 @@
 import { computed, ref } from "vue";
 import { useQuasar } from "quasar";
 import { uStore } from "@waelio/utils";
-import { waelioConfig } from "src/utils/waelioConfig";
+import { waelioConfig } from "@/utils/waelioConfig";
 
 export type ThemeMode = "auto" | "dark" | "light";
 
@@ -27,7 +27,7 @@ function toQuasarDark(mode: ThemeMode): boolean | "auto" {
 export function useThemeMode() {
   const $q = useQuasar();
 
-  function setThemeMode(mode: ThemeMode | boolean): void {
+  function setThemeMode(mode: unknown): void {
     const normalized = normalizeMode(mode);
     currentMode.value = normalized;
     $q.dark.set(toQuasarDark(normalized));

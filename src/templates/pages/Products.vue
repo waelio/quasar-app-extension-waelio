@@ -19,9 +19,9 @@
 <script setup<%= isTypeScript ? ' lang="ts"' : '' %>>
 import { computed } from "vue";
 import { useI18n } from "vue-i18n";
-import ProductComponent from "components/ProductComponent.vue";
-import { useServices } from "src/composables/useServices";
-import { usePageMeta } from "src/composables/usePageMeta";
+import ProductComponent from "@/components/ProductComponent.vue";
+import { useServices } from "@/composables/useServices";
+import { usePageMeta } from "@/composables/usePageMeta";
 
 const { t } = useI18n();
 const { products } = useServices();

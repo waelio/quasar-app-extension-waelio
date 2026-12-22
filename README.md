@@ -57,7 +57,7 @@ During installation, interactive prompts let you choose:
 ### App Config, Storage & Quasar Notifications (`@waelio/utils`)
 
 ```ts
-import { useWaelioConfig } from "src/composables/useWaelioConfig";
+import { useWaelioConfig } from "@/composables/useWaelioConfig";
 
 const { config, storage, note, businessName } = useWaelioConfig();
 
@@ -68,7 +68,7 @@ note.success(`Welcome to ${businessName.value}!`);
 ### Local-First Reactive Collections (`@waelio/realdb`)
 
 ```ts
-import { useRealDBCollection } from "src/composables/useRealDB";
+import { useRealDBCollection } from "@/composables/useRealDB";
 
 interface Task extends Record<string, unknown> {
   title: string;
@@ -82,7 +82,7 @@ await insert({ title: "Ship v1.0", done: false });
 ### Typed WebSockets (`@waelio/sockets`)
 
 ```ts
-import { useWaelioSocket } from "src/composables/useWaelioSocket";
+import { useWaelioSocket } from "@/composables/useWaelioSocket";
 
 const { isConnected, connect, send, on } = useWaelioSocket("wss://example.com/ws", {
   reconnect: true,
@@ -98,7 +98,7 @@ connect();
 Set `VITE_WAELIO_SYNC_URL=https://your-sync-worker.workers.dev` (or `config/client.js` → `sync.baseUrl`):
 
 ```ts
-import { useWaelioSync } from "src/composables/useWaelioSync";
+import { useWaelioSync } from "@/composables/useWaelioSync";
 
 const { items, refresh, create } = useWaelioSync();
 await refresh();
@@ -108,9 +108,9 @@ await create({ title: "Note", content: "Synced via Cloudflare Workers" });
 ### Theme Mode, Locale & SEO Meta
 
 ```ts
-import { useThemeMode } from "src/composables/useThemeMode";
-import { useLocale } from "src/composables/useLocale";
-import { usePageMeta } from "src/composables/usePageMeta";
+import { useThemeMode } from "@/composables/useThemeMode";
+import { useLocale } from "@/composables/useLocale";
+import { usePageMeta } from "@/composables/usePageMeta";
 
 const { currentMode, setThemeMode, toggleDark } = useThemeMode();
 const { languages, activeLocale, setLocale, isRtl } = useLocale();

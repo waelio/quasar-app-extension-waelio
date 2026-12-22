@@ -97,8 +97,8 @@
 <script setup<%= isTypeScript ? ' lang="ts"' : '' %>>
 import { computed, ref } from "vue";
 import { useI18n } from "vue-i18n";
-import { useWaelioConfig } from "src/composables/useWaelioConfig";
-import { usePageMeta } from "src/composables/usePageMeta";
+import { useWaelioConfig } from "@/composables/useWaelioConfig";
+import { usePageMeta } from "@/composables/usePageMeta";
 
 const { t } = useI18n();
 const { note } = useWaelioConfig();

@@ -122,6 +122,7 @@ test("templates contain zero Vue 2, Vuex, Webpack, or removed-package leftovers"
     /path:\s*['"]\*['"]/,
     /\$listeners\b/,
     /\$vault\b/,
+    /from\s+['"](?:src|components|layouts|pages|app)\//,
   ];
 
   const allFiles = new Set([
