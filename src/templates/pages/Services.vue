@@ -1,36 +1,34 @@
 <template>
-  <q-page padding class="q-gutter-md q-mb-xl"  style="height:1000px">
-    <h1 class="text-center text-h2 q-mx-auto q-my-sm text-wrap full-width q-px-sm">{{$t('general.Services')}}</h1>
-    <service v-for="(service,i) in services" :key="i" :name="service.name" class="q-my-lg q-px-md" :Service="service" />
+  <q-page padding class="q-mx-auto" style="max-width: 1080px">
+    <h1 class="text-h3 text-center text-weight-bold q-mt-md q-mb-lg">
+      {{ $t("general.Services") }}
+    </h1>
+
+    <div class="row q-col-gutter-md">
+      <div
+        v-for="service in services"
+        :key="service.name"
+        class="col-12 col-sm-6 col-md-4"
+      >
+        <ServiceComponent :service="service" />
+      </div>
+    </div>
   </q-page>
 </template>
-<script>
-import { meta } from 'waelio-utils'
-import ServiceComponent from 'src/components/ServiceComponent'
-import { mapGetters } from 'vuex'
-export default {
-  name: 'Services',
-  components: {
-    'Service':ServiceComponent
-  },
-  data(){
-    return {
-      autoplay: 5000,
-      slide: 'Branding',      
-      metaTags: {
-        title: `${this.$config.get("app:businessName")} | ${this.$t('navigation.ServicesPageTitle')}`,
-        description:this.$config.get("app:businessDescription"),
-        url: this.$config.get("app:businessDomain"),
-        image: this.$config.get("app:businessImage")
-      }
-    }
-  },  
-  meta,
-  computed: {
-    ...mapGetters( 'services',['services'])
-  }
-}
-</script>
 
-<style>
-</style>
+<script setup<%= isTypeScript ? ' lang="ts"' : '' %>>
+import { computed } from "vue";
+import { useI18n } from "vue-i18n";
+import ServiceComponent from "components/ServiceComponent.vue";
+import { useServices } from "src/composables/useServices";
+import { usePageMeta } from "src/composables/usePageMeta";
+
+const { t } = useI18n();
+const { services } = useServices();
+
+usePageMeta(
+  computed(() => ({
+    title: t("navigation.ServicesPageTitle"),
+  })),
+);
+</script>

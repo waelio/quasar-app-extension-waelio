@@ -4,115 +4,201 @@
 [![weekly downloads](https://img.shields.io/npm/dw/quasar-app-extension-waelio)](https://www.npmjs.com/package/quasar-app-extension-waelio)
 [![license](https://img.shields.io/npm/l/quasar-app-extension-waelio)](LICENSE)
 
-Scaffold a production-ready Quasar + Vue 3 starter powered by the **@waelio ecosystem** — with local state, messaging, i18n, full page scaffold, and TypeScript support, all wired up from the start.
+A modern **Quasar v2 (`@quasar/app-vite` v3)** App Extension that scaffolds a clean **Vue 3 `<script setup>`** application wired with i18n + RTL, dark/light/auto theming, Quasar `useMeta()` SEO, and modular integrations from the **[@waelio ecosystem](https://waelio.com/packages)**.
 
-## Why use it
+> Designed from the ground up for `@quasar/app-vite` v3 (native ESM, `#q-app` wrappers, `import.meta.env`, and `vueOptionsAPI: false`) — without ever overwriting your `quasar.config.*`.
 
-- Ready-made pages: home, about, contact, products, services, privacy, terms, settings, and 404
-- Built-in i18n with English, Arabic, Hebrew, and Russian
-- Local state management via **[@waelio/ustore](https://waelio.com/packages/@waelio%2Fustore)** (replaces `store2`)
-- Utility helpers via **[@waelio/utils](https://waelio.com/packages/@waelio%2Futils)**
-- Event messaging via **[@waelio/messaging](https://waelio.com/packages/@waelio%2Fmessaging)**
-- Quasar boot files, Pinia-compatible store modules, layouts, components, and app config
-- Sitemap, robots, and SEO meta starters
-- Choice between a **JavaScript starter** and a **TypeScript-ready starter**
+---
 
-## Install
+## Features
+
+- **Zero config clobbering** — registers boot files, Quasar framework plugins (`Notify`, `Loading`, `LoadingBar`, `Dialog`, `Meta`, `Cookies`, `LocalStorage`, `SessionStorage`, `AppFullscreen`), and extras via `api.extendQuasarConf()` instead of replacing `quasar.config.*`.
+- **Two install modes**:
+  - **Full starter site** — responsive `MainLayout`, drawer navigation, 9 ready-to-customize pages (`Index`, `Services`, `Products`, `AboutUs`, `ContactUs`, `Settings`, `Privacy`, `Terms`, `Error404`), 4-language i18n (`en-US`, `ar`, `he`, `ru`) with automatic RTL, SEO meta, PWA service worker, and `robots.txt` / `sitemap.xml`.
+  - **Core runtime only** — adds only config, boot files, composables, and your selected `@waelio/*` integrations so you can drop it into an existing Quasar app without touching your pages or routes.
+- **TypeScript & JavaScript starters** — auto-detects TypeScript in your Quasar project and generates matching `<script setup lang="ts">` or `<script setup>` files.
+- **Modular `@waelio` ecosystem wiring** — pick the exact browser-ready packages you want during installation:
+  - **[@waelio/utils](https://waelio.com/packages/@waelio%2Futils)** *(core)* — universal `uStore` storage (`local`, `session`, `cookie`, `memory`, `signal`) + Quasar-wired `@waelio/utils/note` notifications, dialogs, and loaders.
+  - **[@waelio/realdb](https://waelio.com/packages/@waelio%2Frealdb)** *(opt-in, default on)* — zero-dependency local-first reactive database + `useRealDBCollection()` composable + interactive local-first notes widget.
+  - **[@waelio/sockets](https://waelio.com/packages/@waelio%2Fsockets)** *(opt-in)* — typed WebSocket client composable `useWaelioSocket()` with auto-reconnect, heartbeat, and event routing.
+  - **[@waelio/sync](https://waelio.com/packages/@waelio%2Fsync)** *(opt-in)* — Cloudflare Workers edge sync client boot file & `useWaelioSync()` composable.
+
+---
+
+## Requirements
+
+- **Quasar**: `^2.24.0`
+- **Quasar CLI (Vite)**: `@quasar/app-vite` `^3.0.0`
+- **Node.js**: `>= 20.0.0`
+
+---
+
+## Quick Start
+
+Create a fresh Quasar app (or open an existing `@quasar/app-vite` v3 project):
 
 ```bash
+npm create quasar@latest
+cd my-quasar-app
 quasar ext add waelio
 ```
 
-During installation you can choose one of these starters:
+During installation, interactive prompts let you choose:
 
-- **JavaScript starter** — the stable default with the current Waelio structure.
-- **TypeScript-ready starter** — same structure with typed core boot, router, and config files.
+1. **Starter language** — TypeScript (auto-selected when TS is enabled) or JavaScript
+2. **Scaffold mode** — Full starter site or Core runtime only
+3. **Optional `@waelio` modules** — `@waelio/realdb`, `@waelio/sockets`, `@waelio/sync`
+4. **App / Business name & URL** — pre-populated in `config/client.js`, `public/robots.txt`, and `public/sitemap.xml`
 
-## What's new in v0.2.0
+---
 
-- 🔄 Replaced `store2` → `@waelio/ustore` for local state management
-- 🔄 Replaced `waelio-utils` → `@waelio/utils` for modern ESM utilities
-- ➕ Added `@waelio/messaging` for cross-component event passing
-- 🗑️ Removed `emailjs-com`, `lodash`, `copy-webpack-plugin`, `sitemap-webpack-plugin`
-- ⚡ Modernized boot files to Vue 3 / Quasar 2+ patterns (no more `Vue.prototype`)
-- 📦 Updated `vue-i18n` to v9, `axios` to v1.7+
-- 🔧 Requires Node ≥ 18 and npm ≥ 9
+## Using the Generated Composables
 
-## Good to know before installing
+### App Config, Storage & Quasar Notifications (`@waelio/utils`)
 
-This extension writes scaffold files directly into your app.
+```ts
+import { useWaelioConfig } from "src/composables/useWaelioConfig";
 
-Best used when:
-- Starting a fresh Quasar project, or
-- Working from a branch where overwriting scaffold files is safe
+const { config, storage, note, businessName } = useWaelioConfig();
 
-The **TypeScript-ready starter** works best when the host Quasar project already has TypeScript enabled.
+storage.set("onboardingDone", true);
+note.success(`Welcome to ${businessName.value}!`);
+```
 
-## What gets generated
+### Local-First Reactive Collections (`@waelio/realdb`)
 
-- `config/*`
-- `public/robots.txt` and `public/sitemap.xml`
-- `src/App.vue`
-- `src/boot/init-waelio.*` — wires up `@waelio/ustore` and app config
-- `src/boot/axios.*` and `src/boot/i18n.*`
-- `src/components/*`
-- `src/i18n/*`
-- `src/layouts/MainLayout.vue`
-- `src/pages/*`
-- `src/router/routes.*`
-- `src/store/*`
-- `src/utils/waelioConfig.*`
-- `quasar.conf.js`
+```ts
+import { useRealDBCollection } from "src/composables/useRealDB";
 
-Dependencies added to your project:
+interface Task extends Record<string, unknown> {
+  title: string;
+  done: boolean;
+}
 
-| Package | Purpose |
-|---------|---------|
-| `@waelio/ustore` | Local state & storage management |
-| `@waelio/utils` | TypeScript utility helpers |
-| `@waelio/messaging` | Cross-component event bus |
-| `axios` | HTTP client |
-| `vue-i18n` | Internationalization |
+const { items, insert, update, remove } = useRealDBCollection<Task>("tasks");
+await insert({ title: "Ship v1.0", done: false });
+```
 
-## First things to customize
+### Typed WebSockets (`@waelio/sockets`)
 
-After install:
+```ts
+import { useWaelioSocket } from "src/composables/useWaelioSocket";
 
-1. Update your business details in `config/client.js`
-2. Review `quasar.conf.js`
-3. Adjust routes, branding, and starter content to fit your app
-4. Update the sitemap base URL and PWA manifest values
+const { isConnected, connect, send, on } = useWaelioSocket("wss://example.com/ws", {
+  reconnect: true,
+  heartbeatInterval: 30_000,
+});
 
-For app icons, the repo includes an [IconGenie](https://quasar.dev/icongenie/command-list) profile:
+on("chat:message", (msg) => console.log(msg));
+connect();
+```
+
+### Edge Sync (`@waelio/sync`)
+
+Set `VITE_WAELIO_SYNC_URL=https://your-sync-worker.workers.dev` (or `config/client.js` → `sync.baseUrl`):
+
+```ts
+import { useWaelioSync } from "src/composables/useWaelioSync";
+
+const { items, refresh, create } = useWaelioSync();
+await refresh();
+await create({ title: "Note", content: "Synced via Cloudflare Workers" });
+```
+
+### Theme Mode, Locale & SEO Meta
+
+```ts
+import { useThemeMode } from "src/composables/useThemeMode";
+import { useLocale } from "src/composables/useLocale";
+import { usePageMeta } from "src/composables/usePageMeta";
+
+const { currentMode, setThemeMode, toggleDark } = useThemeMode();
+const { languages, activeLocale, setLocale, isRtl } = useLocale();
+
+usePageMeta({ title: "Dashboard" });
+```
+
+---
+
+## Generated Structure
+
+```text
+config/
+  client.js          # App metadata, theming, API/sync/socket defaults
+  dev.js             # Development overrides (debug, storage keys)
+  prod.js            # Production overrides
+  server.js          # SSR-only server configuration
+src/
+  boot/
+    init-waelio.*    # Wires @waelio/utils uStore + @waelio/utils/note with Quasar
+    axios.*          # Pre-configured Axios client with SSR-safe cookie auth
+    i18n.*           # vue-i18n v11 (Composition API mode) [Full mode]
+    realdb.*         # @waelio/realdb LocalStorage/Memory adapter [Optional]
+    sync.*           # @waelio/sync SyncClient [Optional]
+  composables/
+    useWaelioConfig.*
+    useThemeMode.*
+    usePageMeta.*
+    useLocale.*      # [Full mode]
+    useNavigation.*  # [Full mode]
+    useServices.*    # [Full mode]
+    useRealDB.*      # [Optional]
+    useWaelioSocket.*# [Optional]
+    useWaelioSync.*  # [Optional]
+  components/        # [Full mode]
+  i18n/              # [Full mode: en-US, ar, he, ru]
+  layouts/           # [Full mode]
+  pages/             # [Full mode]
+  router/            # [Full mode]
+  utils/
+    waelioConfig.*
+public/              # [Full mode: robots.txt, sitemap.xml]
+src-pwa/             # [Full mode: register-service-worker.js]
+```
+
+---
+
+## Common Commands
 
 ```bash
+# Re-run prompts and scaffold
+quasar ext invoke waelio
+
+# Remove the extension (preserves your customized app files)
+quasar ext remove waelio
+
+# Generate app icons with IconGenie
 icongenie g icongenie-Profile.json
 ```
 
-## Common commands
+---
 
-```bash
-# Run the scaffold again
-quasar ext invoke waelio
+## The `@waelio` Ecosystem
 
-# Remove the extension
-quasar ext remove waelio
-```
+Explore all open-source packages, documentation, and live stats at **[waelio.com/packages](https://waelio.com/packages)**:
 
-## @waelio ecosystem
+| Package | Role | Used in this Extension |
+|---------|------|------------------------|
+| [@waelio/utils](https://waelio.com/packages/@waelio%2Futils) | Browser & Node storage (`uStore`) + Quasar `note` helpers | Core |
+| [@waelio/realdb](https://waelio.com/packages/@waelio%2Frealdb) | Local-first reactive TypeScript database | Optional module (default) |
+| [@waelio/sockets](https://waelio.com/packages/@waelio%2Fsockets) | Lightweight typed WebSocket client with auto-reconnect | Optional module |
+| [@waelio/sync](https://waelio.com/packages/@waelio%2Fsync) | Edge-first data sync for Cloudflare Workers | Optional module |
+| [@waelio/ustore](https://waelio.com/packages/@waelio%2Fustore) | Multi-adapter universal storage (Pinia, Keyv, MongoDB, Gun, RxJS) | Ecosystem companion |
+| [@waelio/messaging](https://waelio.com/packages/@waelio%2Fmessaging) | Real-time WebSocket/Express messaging backend (connect with `@waelio/sockets`) | Backend companion |
+| [@waelio/data](https://waelio.com/packages/@waelio%2Fdata) | Local secure reactive database & server | Ecosystem companion |
+| [@waelio/agent](https://waelio.com/packages/@waelio%2Fagent) | Cloudflare-ready AI research PWA for Ollama & Workers AI | Standalone app |
+| [@waelio/builder](https://waelio.com/packages/@waelio%2Fbuilder) | Local-LLM MCP server & CLI coding agent | Dev tooling |
+| [@waelio/negotiate](https://waelio.com/packages/@waelio%2Fnegotiate) | Multi-agent AI negotiation workspace | Standalone tool |
+| [@waelio/cli](https://waelio.com/packages/@waelio%2Fcli) | SiteForge website builder CLI | Dev tooling |
 
-This extension is part of the **@waelio** family of focused npm packages:
+---
 
-- [@waelio/ustore](https://waelio.com/packages/@waelio%2Fustore) — local state management
-- [@waelio/utils](https://waelio.com/packages/@waelio%2Futils) — TypeScript utilities
-- [@waelio/messaging](https://waelio.com/packages/@waelio%2Fmessaging) — event messaging
-- [@waelio/sync](https://waelio.com/packages/@waelio%2Fsync) — edge sync layer
-- [@waelio/realdb](https://waelio.com/packages/@waelio%2Frealdb) — reactive local database
+## Help & Feedback
 
-## Help and feedback
-
-- GitHub Issues: [quasar-app-extension-waelio/issues](https://github.com/waelio/quasar-app-extension-waelio/issues)
-- Email: wahbehw@gmail.com
+- Issues & feature requests: [GitHub Issues](https://github.com/waelio/quasar-app-extension-waelio/issues)
+- Contributing guide: [CONTRIBUTING.md](CONTRIBUTING.md)
+- Changelog: [CHANGELOG.md](CHANGELOG.md)
 - Package stats: [waelio.com/packages/quasar-app-extension-waelio](https://waelio.com/packages/quasar-app-extension-waelio)
+- Email: wahbehw@gmail.com
 
-If this extension saved you time, consider [donating to Waelio](https://paypal.me/waelio).
+If this extension saved you time, consider [supporting Waelio](https://paypal.me/waelio).

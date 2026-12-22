@@ -1,171 +1,140 @@
 <template>
-  <q-page padding class="flex flex-center flex-col">
-    <h1 class="text-center text-h2 q-mx-auto text-wrap full-width q-px-sm">
+  <q-page padding class="q-mx-auto" style="max-width: 720px">
+    <h1 class="text-h3 text-center text-weight-bold q-mt-md q-mb-lg">
       {{ $t("contact.title") }}
     </h1>
-    <q-card class="q-mx-auto" style="width: 95vw;min-width: 350px;">
-      <q-card-section class="q-py-lg">
-        <div class="text-h4 text-center">{{ $t("contact.form.title") }}</div>
-        <div class="text-h6 text-center">
+
+    <q-card flat bordered>
+      <q-card-section class="q-py-md">
+        <div class="text-h5 text-center">{{ $t("contact.form.title") }}</div>
+        <div class="text-subtitle2 text-center text-grey-7">
           {{ $t("contact.form.caption") }}
         </div>
       </q-card-section>
+
+      <q-separator />
+
       <q-card-section>
-        <q-form class="q-gutter-md" ref="contactForm" id="contactForm">
+        <q-form
+          ref="contactForm"
+          class="q-gutter-md"
+          @submit.prevent="onSubmit"
+          @reset="onReset"
+        >
           <q-input
+            v-model="fullName"
             name="fullname"
             filled
-            v-model="user_name"
             :label="$t('contact.form.name.label')"
             :hint="$t('contact.form.name.hint')"
             lazy-rules
             :rules="[
-              val => (val && val.length > 0) || $t('contact.form.name.placeholder')
+              (val) => Boolean(val && val.trim().length > 0) || $t('contact.form.name.placeholder'),
             ]"
           />
+
           <q-input
-            filled
+            v-model="email"
             name="email"
             type="email"
-            v-model="user_email"
+            filled
             :label="$t('contact.form.email.label')"
             :hint="$t('contact.form.email.hint')"
             lazy-rules
             :rules="[
-              val =>
-                (val !== null && val !== '') ||
-                $t('contact.form.email.placeholder')
+              (val) => Boolean(val && val.includes('@')) || $t('contact.form.email.placeholder'),
             ]"
           />
+
           <q-input
-            filled
-            type="textarea"
-            name="message"
-            min-height="5rem"
-            max-height="10rem"
             v-model="message"
+            name="message"
+            type="textarea"
+            filled
+            autogrow
             :label="$t('contact.form.message.label')"
             :hint="$t('contact.form.message.hint')"
             lazy-rules
             :rules="[
-              val => (val && val.length > 0) || $t('contact.form.message.placeholder')
+              (val) => Boolean(val && val.trim().length > 0) || $t('contact.form.message.placeholder'),
             ]"
           />
 
-          <q-toggle
-            name="accept"
-            v-model="accept"
-            :label="$t('contact.form.termslabel')"
-          />
-          <p>
-            <router-link to="terms" class="full-width">
-              {{ $t("contact.form.acceptterms") }}</router-link
-            >
-          </p>
+          <div class="row items-center justify-between">
+            <q-toggle
+              v-model="accept"
+              name="accept"
+              :label="$t('contact.form.termslabel')"
+            />
+            <router-link to="/terms" class="text-primary">
+              {{ $t("contact.form.acceptterms") }}
+            </router-link>
+          </div>
 
-          <q-btn
-            name="send"
-            :label="$t('contact.form.submit')"
-            :disabled="!isReadyForm"
-            color="primary"
-            @click.prevent="onSubmit()"
-          />
-          <q-btn
-            :label="$t('contact.form.reset')"
-            type="reset"
-            color="primary"
-            flat
-            class="q-ml-sm"
-          />
+          <div class="row q-gutter-sm">
+            <q-btn
+              type="submit"
+              color="primary"
+              unelevated
+              no-caps
+              :label="$t('contact.form.submit')"
+              :disable="!isReadyForm"
+            />
+            <q-btn
+              type="reset"
+              color="primary"
+              flat
+              no-caps
+              :label="$t('contact.form.reset')"
+            />
+          </div>
         </q-form>
       </q-card-section>
     </q-card>
   </q-page>
 </template>
-<script>
-import { meta } from 'waelio-utils';
-import emailjs from "emailjs-com";
-export default {
-  name: "ContactUs",
-  beforeCreate() {
-    emailjs.init("");
-  },
-  data() {
-    return {
-      project_name: "",
-      accept: false,
-      user_email: "",
-      user_name: "",
-      message: "",
-      metaTags: {
-        title: `${this.$config.get("client:app:businessName")} | ${this.$t('navigation.ContactPageTitle')}`,
-        description:this.$config.get("client:app:businessDescription"),
-        url: this.$config.get("client:app:businessDomain"),
-        image: this.$config.get("client:app:businessImage")
-      }
-    };
-  },
-  meta,
-  methods: {
-    onSubmit() {
-      // emailjs
-      //   .send(
-      //     "service_",
-      //     "template_",
-      //     this.emailBody,
-      //     "user_"
-      //   )
-      //   .then(result => {
-      //     this.$notification.success("Message Was set successfully.");
-      //     this.$refs.contactForm.reset();
-      //     this.onReset();
-      //   })
-      //   .catch(exception => {
-      //     this.$notification.error(exception);
-      //   });
-      return true;
-    },
-    onReset() {
-      this.form_valid = false;
-      this.personalname = "";
-      this.project_name = "";
-      this.accept = false;
-      this.user_email = "";
-      this.user_name = "";
-      this.to_name = "";
-      this.message = "";
-      this.reply_to = "";
-      return true;
-    }
-  },
-  computed: {
-    isReadyForm() {
-      return !!(
-        this.user_name &&
-        this.user_email &&
-        this.project_name &&
-        this.accept &&
-        this.message
-      );
-    },
-    isEmptyForm() {
-      return (
-        !this.user_name &&
-        !this.user_email &&
-        !this.project_name &&
-        !this.accept &&
-        !this.message
-      );
-    },
-    emailBody() {
-      return {
-        user_email: this.user_email,
-        user_name: this.user_name,
-        project_name: this.project_name.name,
-        message: this.message,
-        reply_to: this.user_email
-      };
-    }
-  }
-};
+
+<script setup<%= isTypeScript ? ' lang="ts"' : '' %>>
+import { computed, ref } from "vue";
+import { useI18n } from "vue-i18n";
+import { useWaelioConfig } from "src/composables/useWaelioConfig";
+import { usePageMeta } from "src/composables/usePageMeta";
+
+const { t } = useI18n();
+const { note } = useWaelioConfig();
+
+usePageMeta(
+  computed(() => ({
+    title: t("navigation.ContactPageTitle"),
+  })),
+);
+
+const contactForm = ref<%= isTypeScript ? '<{ resetValidation?: () => void } | null>' : '' %>(null);
+const fullName = ref("");
+const email = ref("");
+const message = ref("");
+const accept = ref(false);
+
+const isReadyForm = computed(() =>
+  Boolean(
+    fullName.value.trim() &&
+      email.value.trim() &&
+      message.value.trim() &&
+      accept.value,
+  ),
+);
+
+function onSubmit() {
+  // Replace with your API endpoint call (e.g. `await api.post('/contact', { ... })`)
+  note.success("Message received! Thank you for reaching out.");
+  onReset();
+}
+
+function onReset() {
+  fullName.value = "";
+  email.value = "";
+  message.value = "";
+  accept.value = false;
+  contactForm.value?.resetValidation?.();
+}
 </script>
