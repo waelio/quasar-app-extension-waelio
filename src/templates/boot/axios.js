@@ -1,37 +1,31 @@
-import Vue from 'vue'
-import axios from 'axios'
-import { Cookies } from 'quasar'
+import { defineBoot } from "#q-app";
+import axios from "axios";
+import { Cookies } from "quasar";
+import { waelioConfig } from "src/utils/waelioConfig";
 
-Vue.mixin({
-  beforeCreate () {
-    const options = this.$options
-    if (options.axios) {
-      this.$axios = options.axios
-    } else if (options.parent) {
-      this.$axios = options.parent.$axios
-    }
-  }
-})
+const baseURL =
+  import.meta.env.VITE_API_BASE_URL || waelioConfig.get("api:baseURL", "");
 
-export default function ({ app, store, ssrContext }) {
-  const instance = axios.create({
-    baseURL: 'https://api.example.com'
-  })
+const api = axios.create({
+  ...(baseURL ? { baseURL } : {}),
+});
 
-  const cookies = process.env.SERVER
-    ? Cookies.parseSSR(ssrContext)
-    : Cookies
+export default defineBoot(({ app, ssrContext }) => {
+  const cookies = import.meta.env.SSR ? Cookies.parseSSR(ssrContext) : Cookies;
 
-  instance.interceptors.request.use(config => {
-    let token = cookies.get('token')
-    if (token) {
-      config.headers.Authorization = `bearer ${token}`
-    }
-    return config;
-  }, error => {
-    return Promise.reject(error)
-  })
+  api.interceptors.request.use(
+    (requestConfig) => {
+      const token = cookies.get("token");
+      if (token) {
+        requestConfig.headers.Authorization = `Bearer ${token}`;
+      }
+      return requestConfig;
+    },
+    (error) => Promise.reject(error),
+  );
 
-  app.axios = instance
-  store.$axios = instance
-}
+  app.config.globalProperties.$axios = axios;
+  app.config.globalProperties.$api = api;
+});
+
+export { api, axios };

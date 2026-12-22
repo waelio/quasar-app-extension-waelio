@@ -1,167 +1,101 @@
-import { createStore } from '@waelio/ustore'
-class Config {
-  constructor () {
-    this.setEnvironment()
-    this._storage = createStore('config')
-    this._server = this.getServerVars()
-    this._client = this.getClientVars()
-    this._dev = this.getUrgentOverrides()
+import { uStore } from "@waelio/utils";
+import clientConfig from "app/config/client";
+import devConfig from "app/config/dev";
+import prodConfig from "app/config/prod";
+import serverConfig from "app/config/server";
 
-    this._store = Object.assign(
-      {},
-      { ...this._client.default },
-      { ...this._server.default },
-      { ...this._dev.default },
-      { client: this._client.default },
-      { server: this._server.default },
-      { dev: this._dev.default }
-    )
-    // Do not Merge the Storage ;)
-    this._store.storage = this._storage
-    // console.log("this._store", this._store);
-  }
+function isPlainObject(value) {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
 
-  set (key, value) {
-    if (key.match(/:/)) {
-      const keys = key.split(':')
-      let storeKey = this._store
+function deepMerge(target, ...sources) {
+  const result = { ...target };
 
-      keys.forEach(function (k, i) {
-        if (keys.length === i + 1) {
-          storeKey[k] = value
-        }
-
-        if (storeKey[k] === undefined) {
-          storeKey[k] = {}
-        }
-
-        storeKey = storeKey[k]
-      })
-    } else {
-      this._store[key] = value
-    }
-  }
-
-  getAll () {
-    return this._store
-  }
-
-  getItem (key) {
-    return this._store[key]
-  }
-
-  get (key) {
-    // Is the key a nested object
-    if (key.match(/:/)) {
-      // Transform getter string into object
-      const storeKey = this.buildNestedKey(key)
-      return storeKey
-    }
-
-    // Return regular key
-    return this._store[key]
-  }
-
-  client () {
-    return this.getItem('client')
-  }
-
-  dev () {
-    return this.getItem('dev')
-  }
-
-  storage () {
-    return this._store.storage
-  }
-
-  server () {
-    return this.getItem('server')
-  }
-
-  store () {
-    return this._store
-  }
-
-  has (key) {
-    return Boolean(this.get(key))
-  }
-
-  setEnvironment () {
-    if (process.browser) {
-      this._env = 'client'
-    } else {
-      this._env = 'server'
-    }
-  }
-
-  getServerVars () {
-    let serverVars = {}
-
-    if (this._env === 'server') {
-      try {
-        serverVars = require('app/config/server')
-      } catch (e) {
-        if (process.env.NODE_ENV === 'development') {
-          console.warn('Didn\'t find a server config in `./config`.')
-        }
+  for (const source of sources) {
+    if (!isPlainObject(source)) continue;
+    for (const [key, value] of Object.entries(source)) {
+      if (isPlainObject(value) && isPlainObject(result[key])) {
+        result[key] = deepMerge(result[key], value);
+      } else if (value !== undefined) {
+        result[key] = value;
       }
     }
-
-    return serverVars
   }
 
-  getClientVars () {
-    let clientVars
+  return result;
+}
 
-    try {
-      clientVars = require('app/config/client')
-    } catch (e) {
-      clientVars = {}
+class WaelioConfig {
+  constructor() {
+    const isServer = Boolean(import.meta.env?.SSR);
+    const isProd = Boolean(import.meta.env?.PROD);
 
-      if (process.env.NODE_ENV === 'development') {
-        console.warn('Didn\'t find a client config in `./config`.')
+    const client = isPlainObject(clientConfig) ? clientConfig : {};
+    const server = isServer && isPlainObject(serverConfig) ? serverConfig : {};
+    const overrides = isProd
+      ? isPlainObject(prodConfig)
+        ? prodConfig
+        : {}
+      : isPlainObject(devConfig)
+        ? devConfig
+        : {};
+
+    this._storage = uStore.local;
+    this._store = deepMerge({}, client, server, overrides, {
+      client,
+      server,
+      overrides,
+    });
+  }
+
+  get(key, fallback) {
+    if (!key) return fallback;
+
+    const segments = key.split(":");
+    let current = this._store;
+
+    for (const segment of segments) {
+      if (!isPlainObject(current) || !(segment in current)) {
+        return fallback;
       }
+      current = current[segment];
     }
 
-    return clientVars
+    return current === undefined ? fallback : current;
   }
 
-  getUrgentOverrides () {
-    let overrides
-    const filename = process.env.NODE_ENV === 'production' ? 'prod' : 'dev'
-    try {
-      overrides =
-        process.env.NODE_ENV === 'production'
-          ? require('app/config/prod')
-          : require('app/config/dev')
+  set(key, value) {
+    const segments = key.split(":");
+    let current = this._store;
 
-      console.warn(`FYI: data in \`./config/${filename}.js\` file will override Server & Client equal data/values.`)
-    } catch (e) {
-      overrides = {}
-    }
-
-    return overrides
-  }
-
-  // Builds out a nested key to get nested values
-  buildNestedKey (nestedKey) {
-    // Transform getter string into object
-    const keys = nestedKey.split(':')
-    let storeKey = this._store
-
-    keys.forEach(function (k) {
-      try {
-        storeKey = storeKey[k]
-      } catch (e) {
-        return undefined
+    segments.forEach((segment, index) => {
+      if (index === segments.length - 1) {
+        current[segment] = value;
+        return;
       }
-    })
+      if (!isPlainObject(current[segment])) {
+        current[segment] = {};
+      }
+      current = current[segment];
+    });
+  }
 
-    return storeKey
+  has(key) {
+    return this.get(key) !== undefined;
+  }
+
+  getAll() {
+    return this._store;
+  }
+
+  getItem(key) {
+    return this._store[key];
+  }
+
+  storage() {
+    return this._storage;
   }
 }
 
-const waelioConfig = new Config()
-
-export default waelioConfig
-export { waelioConfig }
+export const waelioConfig = new WaelioConfig();
+export default waelioConfig;
