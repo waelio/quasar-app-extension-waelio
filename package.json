@@ -1,6 +1,6 @@
 {
   "name": "quasar-app-extension-waelio",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Modern Quasar v2 (@quasar/app-vite v3) App Extension that scaffolds a Composition API starter with i18n + RTL, dark mode, SEO meta, and modular @waelio ecosystem integrations (@waelio/utils, @waelio/realdb, @waelio/sockets, @waelio/sync).",
   "author": "Wael Wahbeh <waelio@users.noreply.github.com>",
   "license": "MIT",

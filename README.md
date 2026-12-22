@@ -76,7 +76,7 @@ interface Task extends Record<string, unknown> {
 }
 
 const { items, insert, update, remove } = useRealDBCollection<Task>("tasks");
-await insert({ title: "Ship v1.0", done: false });
+await insert({ title: "Ship v2.0", done: false });
 ```
 
 ### Typed WebSockets (`@waelio/sockets`)

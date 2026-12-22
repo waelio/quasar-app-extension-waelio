@@ -2,7 +2,9 @@
 
 All notable changes to `quasar-app-extension-waelio` are documented here.
 
-## [1.0.0] - 2026-12-22
+## [2.0.0] - 2026-12-22
+
+> Versioned `2.0.0` to align with **Quasar v2**.
 
 ### Breaking Changes
 - Targets **Quasar v2 (`^2.24.0`)** and **`@quasar/app-vite` v3 (`^3.0.0`)** with native ESM (`"type": "module"`).
