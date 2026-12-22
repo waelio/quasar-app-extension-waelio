@@ -28,7 +28,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/waelio/quasar-app-extension-waelio"
+    "url": "git+https://github.com/waelio/quasar-app-extension-waelio.git"
   },
   "bugs": "https://github.com/waelio/quasar-app-extension-waelio/issues",
   "homepage": "https://waelio.com/packages/quasar-app-extension-waelio",

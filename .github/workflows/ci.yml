@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [default, main, master]
+    branches: [default]
   pull_request:
-    branches: [default, main, master]
+    branches: [default]
 
 jobs:
   verify:
