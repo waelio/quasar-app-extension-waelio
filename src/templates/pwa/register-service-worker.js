@@ -1,76 +1,71 @@
-import { register } from 'register-service-worker'
-import { notifyMe } from 'waelio-utils'
-import { Notify, Loading } from 'quasar'
+import { register } from "register-service-worker";
+import { Loading, Notify } from "quasar";
+
 // The ready(), registered(), cached(), updatefound() and updated()
-// events passes a ServiceWorkerRegistration instance in their arguments.
-// ServiceWorkerRegistration: https://developer.mozilla.org/en-US/docs/Web/API/ServiceWorkerRegistration
+// events pass a ServiceWorkerRegistration instance in their arguments.
+// https://developer.mozilla.org/en-US/docs/Web/API/ServiceWorkerRegistration
 
-register(process.env.SERVICE_WORKER_FILE, {
-  // The registrationOptions object will be passed as the second argument
-  // to ServiceWorkerContainer.register()
-  // https://developer.mozilla.org/en-US/docs/Web/API/ServiceWorkerContainer/register#Parameter
+register(import.meta.env.SERVICE_WORKER_FILE, {
+  registrationOptions: { scope: "./" },
 
-  registrationOptions: { scope: './' },
+  ready() {
+    // Service worker is active.
+  },
 
-  ready (registration) {
-    // console.log('Service worker is active.')
-    notifyMe(`App ${registration} is Ready!`)
+  registered() {
+    // Service worker has been registered.
   },
-  registered (/* registration */) {
-    console.log('Service worker has been registered.')
+
+  cached() {
+    // Content has been cached for offline use.
   },
-  cached (/* registration */) {
-    console.log('Content has been cached for offline use.')
+
+  updatefound() {
+    // New content is downloading.
   },
-  updatefound (registration) {
-    console.log('New content is downloading.' + registration)
-    notifyMe('New content is available; please refresh.')
+
+  updated(registration) {
     Notify.create({
-      message: 'There is an update available for this app',
-      color: 'warning',
-      icon: 'cloud_download',
-      timeout: 10000, // You can adjust this, use 0 for infinite
-      closeBtn: 'Close',
+      message: "A new version of this app is available.",
+      color: "primary",
+      icon: "cloud_download",
+      timeout: 0,
       actions: [
         {
-          label: 'Update',
-          icon: 'get_app',
-          color: 'white',
-          handler () {
-            navigator.serviceWorker.addEventListener('controllerchange', () => {
-              window.location.reload()
-            })
-
-            // This process if rather fast generally, but for better experience show "Loading"
-            Loading.show({
-              delay: 0,
-              message: 'Updating the app...'
-            })
-            Loading.hide = function() {
-              setTimeout(() => {
-                if (Loading.isActive) {
-                  Loading.hide();
-                }
-              }, 5000);
-            };
-            registration.waiting.postMessage({ type: 'SKIP_WAITING' })
-          }
-        }
-      ]
-    })
-  },
-  updated (registration) {
-    // registration -> a ServiceWorkerRegistration instance
-    console.log('New content is available; please refresh.' + registration)
-    notifyMe('New content is available; please refresh.')
+          label: "Update",
+          color: "white",
+          handler() {
+            if (registration?.waiting) {
+              navigator.serviceWorker.addEventListener("controllerchange", () => {
+                window.location.reload();
+              });
+              Loading.show({
+                delay: 0,
+                message: "Updating the app...",
+              });
+              registration.waiting.postMessage({ type: "SKIP_WAITING" });
+            } else {
+              window.location.reload();
+            }
+          },
+        },
+        {
+          label: "Dismiss",
+          color: "grey-4",
+        },
+      ],
+    });
   },
 
-  offline () {
-    console.log('No internet connection found. App is running in offline mode.')
-    notifyMe('No internet connection found. App is running in offline mode.')
+  offline() {
+    Notify.create({
+      message: "You are offline. Cached content remains available.",
+      color: "warning",
+      icon: "cloud_off",
+    });
   },
 
-  error (err) {
-    console.error('Error during service worker registration:', err)
-  }
-})
+  error(err) {
+    console.error("Error during service worker registration:", err);
+  },
+});

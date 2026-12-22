@@ -1,5 +1,4 @@
-# Group 1
 User-agent: *
 Allow: /
 
-Sitemap: https://SITE/sitemap.xml
+Sitemap: <%= businessUrl %>/sitemap.xml

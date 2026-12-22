@@ -1,81 +1,124 @@
-const {
-  DEFAULT_TEMPLATE_VARIANT,
-  SHARED_TEMPLATE_FILES,
+import {
+  ECOSYSTEM_MODULES,
+  QUASAR_COMPATIBILITY,
+  STARTER_MODES,
   TEMPLATE_VARIANTS,
+  getDependenciesForConfig,
+  getFilesForConfig,
+  resolveModules,
+  resolveStarterMode,
   resolveTemplateVariant,
-} = require("./template-manifest");
-
-const APP_DEPENDENCIES = {
-  "@waelio/ustore": "^2.0.2",
-  "@waelio/utils": "^4.1.5",
-  "@waelio/messaging": "^2.3.6",
-  "axios": "^1.7.0",
-  "vue-i18n": "^9.0.0",
-};
-
-const APP_DEV_DEPENDENCIES = {};
-
-
-function renderTemplateFiles(api, files, scope) {
-  files.forEach((file) => {
-    api.renderFile(file.source, file.target, scope);
-  });
-}
+} from "./template-manifest.js";
 
 async function detectHostTypescript(api) {
-  if (typeof api.hasTypescript !== "function") {
+  if (!api || typeof api.hasTypescript !== "function") {
     return false;
   }
 
   try {
-    return await api.hasTypescript();
-  } catch (error) {
+    return Boolean(await api.hasTypescript());
+  } catch {
     return false;
   }
 }
 
-module.exports = async function (api) {
+function normalizeUrl(input) {
+  const trimmed = String(input || "https://example.com").trim();
+  if (!trimmed) {
+    return "https://example.com";
+  }
+  const withProtocol = /^https?:\/\//i.test(trimmed)
+    ? trimmed
+    : `https://${trimmed}`;
+  return withProtocol.replace(/\/+$/, "");
+}
+
+function stripProtocol(url) {
+  return url.replace(/^https?:\/\//i, "").replace(/\/+$/, "");
+}
+
+/**
+ * Quasar App Extension install script (@quasar/app-vite v3).
+ */
+export default async function install(api) {
+  if (typeof api.compatibleWith === "function") {
+    api.compatibleWith("quasar", QUASAR_COMPATIBILITY.quasar);
+    api.compatibleWith(
+      "@quasar/app-vite",
+      QUASAR_COMPATIBILITY["@quasar/app-vite"],
+    );
+  }
+
   const hostHasTypescript = await detectHostTypescript(api);
-  const requestedVariant = resolveTemplateVariant(
-    api.prompts && api.prompts.templateVariant
-      ? api.prompts.templateVariant
-      : hostHasTypescript === true
-        ? "legacy-ts"
-        : DEFAULT_TEMPLATE_VARIANT,
+  const prompts = api.prompts || {};
+
+  const variant = resolveTemplateVariant(
+    prompts.templateVariant,
+    hostHasTypescript,
   );
-  const selectedVariant = TEMPLATE_VARIANTS[requestedVariant];
+  const starterMode = resolveStarterMode(prompts.starterMode);
+  const modules = resolveModules(prompts.modules);
+
+  const businessName =
+    String(prompts.businessName || "My Waelio App").trim() || "My Waelio App";
+  const businessUrl = normalizeUrl(prompts.businessDomain);
+  const businessDomain = stripProtocol(businessUrl);
+
   const scope = {
     hostHasTypescript,
-    isTypeScript: requestedVariant === "legacy-ts",
-    prompts: api.prompts || {},
-    templateVariant: requestedVariant,
+    isTypeScript: variant === "ts",
+    templateVariant: variant,
+    starterMode,
+    modules,
+    hasRealDB: modules.includes("realdb"),
+    hasSockets: modules.includes("sockets"),
+    hasSync: modules.includes("sync"),
+    businessName,
+    businessUrl,
+    businessDomain,
+    prompts,
   };
 
-  renderTemplateFiles(api, SHARED_TEMPLATE_FILES, scope);
-  renderTemplateFiles(api, selectedVariant.files, scope);
+  const files = getFilesForConfig({ variant, starterMode, modules });
+  const dependencies = getDependenciesForConfig({ starterMode, modules });
+
+  for (const file of files) {
+    api.renderFile(file.source, file.target, scope);
+  }
 
   api.extendPackageJson({
-    dependencies: APP_DEPENDENCIES,
-    devDependencies: APP_DEV_DEPENDENCIES,
+    dependencies,
   });
 
   if (typeof api.setPersistentConf === "function") {
     api.setPersistentConf({
-      templateVariant: requestedVariant,
+      templateVariant: variant,
+      starterMode,
+      modules,
+      generatedFiles: files.map((file) => file.target),
     });
   }
 
-  api.onExitLog(`[waelio] Installed ${selectedVariant.label}.`);
+  const selectedModules = modules
+    .map((id) => ECOSYSTEM_MODULES[id]?.label)
+    .filter(Boolean);
+
+  api.onExitLog(
+    `[waelio] Installed ${TEMPLATE_VARIANTS[variant].label} (${STARTER_MODES[starterMode].label}).`,
+  );
+  api.onExitLog(
+    `[waelio] Ecosystem packages wired: @waelio/utils${selectedModules.length ? `, ${selectedModules.join(", ")}` : ""}.`,
+  );
+  api.onExitLog(
+    "[waelio] Customize app metadata in config/client.js and check public/robots.txt + public/sitemap.xml.",
+  );
   api.onExitLog(
     "[waelio] Re-run the scaffold at any time with: quasar ext invoke waelio",
   );
-  api.onExitLog(
-    "[waelio] Review quasar.conf.js before building, especially routes, sitemap base URL and PWA metadata.",
-  );
 
-  if (requestedVariant === "legacy-ts" && hostHasTypescript !== true) {
+  if (variant === "ts" && hostHasTypescript !== true) {
     api.onExitLog(
-      "[waelio] TypeScript-ready files were generated. For the smoothest experience, start from a Quasar project with TypeScript enabled.",
+      "[waelio] TypeScript files were generated. For the best experience, enable TypeScript in your Quasar project.",
     );
   }
-};
+}
