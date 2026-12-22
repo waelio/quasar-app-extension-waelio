@@ -5,7 +5,7 @@ import type {
   SyncItem,
   UpdateItemInput,
 } from "@waelio/sync";
-import { createSyncClient, sync as defaultSyncClient } from "src/boot/sync";
+import { createSyncClient, sync as defaultSyncClient } from "@/boot/sync";
 
 export function useWaelioSync(baseUrl?: string, token?: string) {
   const client: SyncClient | null = baseUrl

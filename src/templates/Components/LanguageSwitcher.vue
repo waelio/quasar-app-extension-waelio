@@ -1,31 +1,21 @@
 <template>
   <q-item>
-    <q-item-section avatar @click.prevent="triggerSelect">
+    <q-item-section avatar class="cursor-pointer" @click="openSelector">
       <q-icon name="language" />
     </q-item-section>
-    <q-item-section v-if="languages">
-      <lang-select>
-        <q-tooltip>
-          {{ LangsLabel }}
-        </q-tooltip>
-      </lang-select>
+    <q-item-section>
+      <LangSelect ref="langSelectRef" />
     </q-item-section>
   </q-item>
 </template>
-<script>
-import LangSelect from "components/LangSelect.vue";
-export default {
-  name: "LanguageSwitcher",
-  components: {LangSelect},
-  methods: {
-    triggerSelect() {
-      this.$refs.LangSelect.showPopup();
-    }
-  },
-  computed: {
-    LangsLabel() {
-      return this.$tc("general.languages");
-    }
-  }
-};
+
+<script setup<%= isTypeScript ? ' lang="ts"' : '' %>>
+import { ref } from "vue";
+import LangSelect from "@/components/LangSelect.vue";
+
+const langSelectRef = ref<%= isTypeScript ? '<InstanceType<typeof LangSelect> | null>' : '' %>(null);
+
+function openSelector() {
+  langSelectRef.value?.showPopup?.();
+}
 </script>

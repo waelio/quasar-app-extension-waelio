@@ -1,7 +1,7 @@
 import { defineBoot } from "#q-app";
 import axios, { type AxiosInstance } from "axios";
 import { Cookies } from "quasar";
-import { waelioConfig } from "src/utils/waelioConfig";
+import { waelioConfig } from "@/utils/waelioConfig";
 
 declare module "vue" {
   interface ComponentCustomProperties {
@@ -18,8 +18,15 @@ const api = axios.create({
   ...(baseURL ? { baseURL } : {}),
 });
 
-export default defineBoot(({ app, ssrContext }) => {
-  const cookies = import.meta.env.SSR ? Cookies.parseSSR(ssrContext) : Cookies;
+export default defineBoot((ctx) => {
+  const { app } = ctx;
+  const ssrContext =
+    "ssrContext" in ctx
+      ? (ctx as { ssrContext?: Parameters<typeof Cookies.parseSSR>[0] })
+          .ssrContext
+      : undefined;
+  const cookies =
+    import.meta.env.SSR && ssrContext ? Cookies.parseSSR(ssrContext) : Cookies;
 
   api.interceptors.request.use(
     (requestConfig) => {

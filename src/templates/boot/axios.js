@@ -1,7 +1,7 @@
 import { defineBoot } from "#q-app";
 import axios from "axios";
 import { Cookies } from "quasar";
-import { waelioConfig } from "src/utils/waelioConfig";
+import { waelioConfig } from "@/utils/waelioConfig";
 
 const baseURL =
   import.meta.env.VITE_API_BASE_URL || waelioConfig.get("api:baseURL", "");
@@ -10,8 +10,11 @@ const api = axios.create({
   ...(baseURL ? { baseURL } : {}),
 });
 
-export default defineBoot(({ app, ssrContext }) => {
-  const cookies = import.meta.env.SSR ? Cookies.parseSSR(ssrContext) : Cookies;
+export default defineBoot((ctx) => {
+  const { app } = ctx;
+  const ssrContext = "ssrContext" in ctx ? ctx.ssrContext : undefined;
+  const cookies =
+    import.meta.env.SSR && ssrContext ? Cookies.parseSSR(ssrContext) : Cookies;
 
   api.interceptors.request.use(
     (requestConfig) => {

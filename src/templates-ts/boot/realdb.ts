@@ -4,7 +4,7 @@ import {
   MemoryAdapter,
   RealDB,
 } from "@waelio/realdb";
-import { waelioConfig } from "src/utils/waelioConfig";
+import { waelioConfig } from "@/utils/waelioConfig";
 
 const dbName = waelioConfig
   .get<string>("app:businessName", "waelio-app")

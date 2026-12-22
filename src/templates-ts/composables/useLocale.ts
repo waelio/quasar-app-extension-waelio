@@ -2,7 +2,7 @@ import { computed, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import { type QuasarLanguage, useQuasar } from "quasar";
 import { uStore } from "@waelio/utils";
-import { waelioConfig } from "src/utils/waelioConfig";
+import { waelioConfig } from "@/utils/waelioConfig";
 
 export interface AppLanguage {
   isoName: "en-US" | "ar" | "he" | "ru";

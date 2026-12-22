@@ -1,6 +1,6 @@
 import { defineBoot } from "#q-app";
 import { LocalStorageAdapter, MemoryAdapter, RealDB } from "@waelio/realdb";
-import { waelioConfig } from "src/utils/waelioConfig";
+import { waelioConfig } from "@/utils/waelioConfig";
 
 const dbName = String(waelioConfig.get("app:businessName", "waelio-app"))
   .toLowerCase()

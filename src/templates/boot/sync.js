@@ -1,6 +1,6 @@
 import { defineBoot } from "#q-app";
 import { SyncClient } from "@waelio/sync";
-import { waelioConfig } from "src/utils/waelioConfig";
+import { waelioConfig } from "@/utils/waelioConfig";
 
 const configuredUrl =
   import.meta.env.VITE_WAELIO_SYNC_URL ||

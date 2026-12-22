@@ -1,6 +1,6 @@
 import { onMounted, onUnmounted, ref } from "vue";
 import type { Document, QueryOptions, Subscription } from "@waelio/realdb";
-import { db } from "src/boot/realdb";
+import { db } from "@/boot/realdb";
 
 export function useRealDBCollection<T extends Record<string, unknown>>(
   collectionName: string,

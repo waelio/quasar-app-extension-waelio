@@ -1,24 +1,34 @@
 <template>
-  <q-page padding class="flex flex-center flex-col">
-    <h1 class="text-center text-h2 q-mx-auto text-wrap full-width q-px-sm">{{ $t('navigation.ProductsPageTitle') }}</h1>
+  <q-page padding class="q-mx-auto" style="max-width: 1080px">
+    <h1 class="text-h3 text-center text-weight-bold q-mt-md q-mb-lg">
+      {{ $t("navigation.ProductsPageTitle") }}
+    </h1>
+
+    <div class="row q-col-gutter-md">
+      <div
+        v-for="product in products"
+        :key="product.id"
+        class="col-12 col-sm-6"
+      >
+        <ProductComponent :product="product" />
+      </div>
+    </div>
   </q-page>
 </template>
-<script>
-import { meta } from 'waelio-utils'
-export default {
-  name: 'Products',
-    data(){
-    return {
-      metaTags: {
-        title: `${this.$config.get("app:businessName")} | ${this.$t('navigation.ProductsPageTitle')}`,
-        description:this.$config.get("app:businessDescription"),
-        url: this.$config.get("app:businessDomain"),
-        image: this.$config.get("app:businessImage")
-      }
-    }
-  },
-  meta
-}
+
+<script setup<%= isTypeScript ? ' lang="ts"' : '' %>>
+import { computed } from "vue";
+import { useI18n } from "vue-i18n";
+import ProductComponent from "@/components/ProductComponent.vue";
+import { useServices } from "@/composables/useServices";
+import { usePageMeta } from "@/composables/usePageMeta";
+
+const { t } = useI18n();
+const { products } = useServices();
+
+usePageMeta(
+  computed(() => ({
+    title: t("navigation.ProductsPageTitle"),
+  })),
+);
 </script>
-<style>
-</style>

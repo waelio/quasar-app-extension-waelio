@@ -1,104 +1,139 @@
 <template>
-  <q-page padding class="fit scroll q-px-md" id="privacy_page">
-    <h1 class="text-h3 text-wrap">{{ $t("navigation.PrivacyPageTitle")}}</h1>
+  <q-page padding class="q-mx-auto" style="max-width: 820px" id="privacy_page">
+    <h1 class="text-h3 text-weight-bold q-mt-md q-mb-lg">
+      {{ $t("navigation.PrivacyPageTitle") }}
+    </h1>
+
+    <p class="text-justify">{{ $t("privacy.p1", includedTranslations) }}</p>
     <p class="text-justify">
-      {{ $t("privacy.p1", this.includedTranslations) }}
+      {{ $t("privacy.p2", includedTranslations) }}
+      <q-btn
+        flat
+        dense
+        no-caps
+        color="primary"
+        :label="$t('privacy.here', includedTranslations)"
+        @click="contactByEmail"
+      />
     </p>
-    <p class="text-justify">
-      {{ $t("privacy.p2", this.includedTranslations)
-      }}<span
-        @click="
-          openURL.open(`mailto:info@${url}?subjuct=EMail%20from%20${url}`)
-        "
-        >{{ $t("privacy.here", this.includedTranslations) }}</span
-      >
-    </p>
-    <p class="text-justify">
-      {{ $t("privacy.p3", this.includedTranslations) }}
-    </p>
-    <h2 class="text-h3">
-      {{ $t("privacy.consent", this.includedTranslations) }}
+    <p class="text-justify">{{ $t("privacy.p3", includedTranslations) }}</p>
+
+    <h2 class="text-h5 text-weight-medium q-mt-lg">
+      {{ $t("privacy.consent", includedTranslations) }}
     </h2>
     <p class="text-justify">
-      {{ $t("privacy.p4", this.includedTranslations) }}
+      {{ $t("privacy.p4", includedTranslations) }}
+      <router-link to="/terms" class="text-primary q-ml-xs">
+        {{ $t("navigation.TermsPageTitle") }}
+      </router-link>
     </p>
-    <h2 class="text-h3">
-      {{ $t("privacy.collect", this.includedTranslations) }}
+
+    <h2 class="text-h5 text-weight-medium q-mt-lg">
+      {{ $t("privacy.collect", includedTranslations) }}
     </h2>
-    <p class="text-justify">
-      {{ $t("privacy.p5", this.includedTranslations) }}
-    </p>
-    <p class="text-justify">
-      {{ $t("privacy.p6", this.includedTranslations)
-      }}<span
-        @click="
-          openURL.open(`mailto:info@${url}?subjuct=EMail%20from%20${url}`)
-        "
-        >{{ $t("privacy.here", this.includedTranslations) }}</span
-      >
-    </p>
-    <p class="text-justify">
-      {{ $t("privacy.p7", this.includedTranslations) }}
-    </p>
-    <h2 class="text-h3">{{ $t("privacy.how", this.includedTranslations) }}</h2>
-    <p class="text-justify">
-      {{ $t("privacy.p8", this.includedTranslations) }}
-    </p>
+    <p class="text-justify">{{ $t("privacy.p5", includedTranslations) }}</p>
+    <p class="text-justify">{{ $t("privacy.p6", includedTranslations) }}</p>
+    <p class="text-justify">{{ $t("privacy.p7", includedTranslations) }}</p>
+
+    <h2 class="text-h5 text-weight-medium q-mt-lg">
+      {{ $t("privacy.how", includedTranslations) }}
+    </h2>
+    <p class="text-justify">{{ $t("privacy.p8", includedTranslations) }}</p>
     <ul>
-      <li>{{ $tc("privacy.p8ul1", this.includedTranslations) }}</li>
-      <li>{{ $tc("privacy.p8ul2", this.includedTranslations) }}</li>
-      <li>{{ $tc("privacy.p8ul3", this.includedTranslations) }}</li>
-      <li>{{ $tc("privacy.p8ul4", this.includedTranslations) }}</li>
-      <li>{{ $tc("privacy.p8ul5", this.includedTranslations) }}</li>
-      <li>{{ $tc("privacy.p8ul6", this.includedTranslations) }}</li>
-      <li>{{ $tc("privacy.p8ul7", this.includedTranslations) }}</li>
+      <li v-for="item in usageItems" :key="item">
+        {{ $t(item, includedTranslations) }}
+      </li>
     </ul>
-    <h2 class="text-h3">{{ $tc("privacy.log", this.includedTranslations) }}</h2>
-    <p>{{ $tc("privacy.p10", this.includedTranslations) }}</p>
-    <h2 class="text-h3">
-      {{ $tc("privacy.Advertising", this.includedTranslations) }}
+
+    <h2 class="text-h5 text-weight-medium q-mt-lg">
+      {{ $t("privacy.log", includedTranslations) }}
     </h2>
-    <p>{{ $tc("privacy.p11", this.includedTranslations) }}</p>
-    <p>{{ $tc("privacy.p12", this.includedTranslations) }}</p>
-    <p>{{ $tc("privacy.p13", this.includedTranslations) }}</p>
-    <h2 class="text-h3">{{ $tc("privacy.third", this.includedTranslations) }}</h2>
-    <p>{{ $tc("privacy.p14", this.includedTranslations) }}</p>
-    <p>{{ $tc("privacy.p15", this.includedTranslations) }}</p>
-    <h2 class="text-h3">{{ $tc("privacy.ccpa", this.includedTranslations) }}</h2>
-    <p>{{ $tc("privacy.p16", this.includedTranslations) }}</p>
-    <p>{{ $tc("privacy.p17", this.includedTranslations) }}</p>
-    <p>{{ $tc("privacy.p18", this.includedTranslations) }}</p>
-    <p>{{ $tc("privacy.p19", this.includedTranslations) }}</p>
-    <p>{{ $tc("privacy.p20", this.includedTranslations) }}</p>
-    <h2 class="text-h3">{{ $tc("privacy.gdpr", this.includedTranslations) }}</h2>
-    <p>{{ $tc("privacy.p21", this.includedTranslations) }}</p>
-    <p>{{ $tc("privacy.p22", this.includedTranslations) }}</p>
-    <p>{{ $tc("privacy.p23", this.includedTranslations) }}</p>
-    <p>{{ $tc("privacy.p24", this.includedTranslations) }}</p>
-    <p>{{ $tc("privacy.p25", this.includedTranslations) }}</p>
-    <p>{{ $tc("privacy.p26", this.includedTranslations) }}</p>
-    <p>{{ $tc("privacy.p27", this.includedTranslations) }}</p>
-    <p>{{ $tc("privacy.p28", this.includedTranslations) }}</p>
-    <h2 class="text-h3">{{ $tc("privacy.children", this.includedTranslations) }}</h2>
-    <p>{{ $tc("privacy.p29", this.includedTranslations) }}</p>
-    <p>{{ $tc("privacy.p30", this.includedTranslations) }}</p>
+    <p class="text-justify">{{ $t("privacy.p10", includedTranslations) }}</p>
+
+    <h2 class="text-h5 text-weight-medium q-mt-lg">
+      {{ $t("privacy.Advertising", includedTranslations) }}
+    </h2>
+    <p class="text-justify">{{ $t("privacy.p11", includedTranslations) }}</p>
+    <p class="text-justify">{{ $t("privacy.p12", includedTranslations) }}</p>
+    <p class="text-justify">{{ $t("privacy.p13", includedTranslations) }}</p>
+
+    <h2 class="text-h5 text-weight-medium q-mt-lg">
+      {{ $t("privacy.third", includedTranslations) }}
+    </h2>
+    <p class="text-justify">{{ $t("privacy.p14", includedTranslations) }}</p>
+    <p class="text-justify">{{ $t("privacy.p15", includedTranslations) }}</p>
+
+    <h2 class="text-h5 text-weight-medium q-mt-lg">
+      {{ $t("privacy.ccpa", includedTranslations) }}
+    </h2>
+    <p v-for="key in ccpaItems" :key="key" class="text-justify">
+      {{ $t(key, includedTranslations) }}
+    </p>
+
+    <h2 class="text-h5 text-weight-medium q-mt-lg">
+      {{ $t("privacy.gdpr", includedTranslations) }}
+    </h2>
+    <p v-for="key in gdprItems" :key="key" class="text-justify">
+      {{ $t(key, includedTranslations) }}
+    </p>
+
+    <h2 class="text-h5 text-weight-medium q-mt-lg">
+      {{ $t("privacy.children", includedTranslations) }}
+    </h2>
+    <p class="text-justify">{{ $t("privacy.p29", includedTranslations) }}</p>
+    <p class="text-justify">{{ $t("privacy.p30", includedTranslations) }}</p>
   </q-page>
 </template>
-<script>
-import { meta } from "waelio-utils";
-// import { openURL } from 'quasar'
-export default {
-  name: "Privacy",
-  data() {
-    return {
-      metaTags: {
-        title: `${this.$config.get("client:app:businessName")} | ${this.$t("navigation.PrivacyPageTitle")}`,
-        description:this.$config.get("client:app:businessDescription"),
-        url: this.$config.get("client:app:businessDomain"),
-        image: this.$config.get("client:app:businessImage")
-      }
-    };
-  },
-  meta
-};
+
+<script setup<%= isTypeScript ? ' lang="ts"' : '' %>>
+import { computed } from "vue";
+import { useI18n } from "vue-i18n";
+import { openURL } from "quasar";
+import { useWaelioConfig } from "@/composables/useWaelioConfig";
+import { usePageMeta } from "@/composables/usePageMeta";
+
+const { t } = useI18n();
+const { businessEmail, businessDomain, includedTranslations } =
+  useWaelioConfig();
+
+usePageMeta(
+  computed(() => ({
+    title: t("navigation.PrivacyPageTitle"),
+  })),
+);
+
+const usageItems = [
+  "privacy.p8ul1",
+  "privacy.p8ul2",
+  "privacy.p8ul3",
+  "privacy.p8ul4",
+  "privacy.p8ul5",
+  "privacy.p8ul6",
+  "privacy.p8ul7",
+];
+
+const ccpaItems = [
+  "privacy.p16",
+  "privacy.p17",
+  "privacy.p18",
+  "privacy.p19",
+  "privacy.p20",
+];
+
+const gdprItems = [
+  "privacy.p21",
+  "privacy.p22",
+  "privacy.p23",
+  "privacy.p24",
+  "privacy.p25",
+  "privacy.p26",
+  "privacy.p27",
+  "privacy.p28",
+];
+
+function contactByEmail() {
+  openURL(
+    `mailto:${businessEmail.value}?subject=${encodeURIComponent(`Inquiry from ${businessDomain.value}`)}`,
+  );
+}
 </script>

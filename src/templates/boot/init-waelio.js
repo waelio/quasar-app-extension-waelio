@@ -9,7 +9,7 @@ import {
 } from "quasar";
 import { uStore } from "@waelio/utils";
 import { configureNote, note } from "@waelio/utils/note";
-import { waelioConfig } from "src/utils/waelioConfig";
+import { waelioConfig } from "@/utils/waelioConfig";
 
 const storage = uStore.local;
 
